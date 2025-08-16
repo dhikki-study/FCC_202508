@@ -1,0 +1,4 @@
+status_id,status_name,status_name_fr
+COMPLETED,Session completed,Session terminée
+ABORTED,Session aborted,Session interrompue
+TIMEOUT,Session timeout,Délai d'expiration de la session

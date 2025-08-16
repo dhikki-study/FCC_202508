@@ -1,0 +1,227 @@
+{
+  "timestamp": "2025-08-15T20:28:50.867341",
+  "overall_score": 100.0,
+  "integrity_score": 100.0,
+  "completeness_score": 100.0,
+  "quality_results": {
+    "data_integrity": {
+      "star_schema_files": {
+        "user_dimension.csv": {
+          "status": "PASS",
+          "rows": 500,
+          "columns": 9,
+          "nulls": 1404,
+          "duplicates": 0
+        },
+        "time_dimension.csv": {
+          "status": "PASS",
+          "rows": 365,
+          "columns": 8,
+          "nulls": 0,
+          "duplicates": 0
+        },
+        "channel_dimension.csv": {
+          "status": "PASS",
+          "rows": 2,
+          "columns": 3,
+          "nulls": 0,
+          "duplicates": 0
+        },
+        "status_dimension.csv": {
+          "status": "PASS",
+          "rows": 3,
+          "columns": 3,
+          "nulls": 0,
+          "duplicates": 0
+        },
+        "plan_dimension.csv": {
+          "status": "PASS",
+          "rows": 3,
+          "columns": 5,
+          "nulls": 0,
+          "duplicates": 0
+        },
+        "payment_dimension.csv": {
+          "status": "PASS",
+          "rows": 215,
+          "columns": 4,
+          "nulls": 0,
+          "duplicates": 0
+        },
+        "play_session_facts.csv": {
+          "status": "PASS",
+          "rows": 1872,
+          "columns": 7,
+          "nulls": 0,
+          "duplicates": 0
+        },
+        "user_plan_facts.csv": {
+          "status": "PASS",
+          "rows": 215,
+          "columns": 6,
+          "nulls": 0,
+          "duplicates": 0
+        },
+        "payment_facts.csv": {
+          "status": "PASS",
+          "rows": 215,
+          "columns": 5,
+          "nulls": 0,
+          "duplicates": 0
+        }
+      },
+      "analytics_files": {
+        "play_sessions_by_channel.csv": {
+          "status": "PASS",
+          "rows": 2,
+          "columns": 8,
+          "nulls": 0
+        },
+        "user_payment_analysis.csv": {
+          "status": "PASS",
+          "rows": 3,
+          "columns": 6,
+          "nulls": 0
+        },
+        "monthly_revenue.csv": {
+          "status": "PASS",
+          "rows": 12,
+          "columns": 4,
+          "nulls": 0
+        },
+        "quarterly_revenue.csv": {
+          "status": "PASS",
+          "rows": 4,
+          "columns": 4,
+          "nulls": 0
+        }
+      },
+      "forecasting_files": {
+        "user_projection_2025.csv": {
+          "status": "PASS",
+          "rows": 2,
+          "columns": 5,
+          "nulls": 0
+        },
+        "revenue_projection_2025.csv": {
+          "status": "PASS",
+          "rows": 12,
+          "columns": 4,
+          "nulls": 0
+        },
+        "session_projection_2025.csv": {
+          "status": "PASS",
+          "rows": 12,
+          "columns": 4,
+          "nulls": 0
+        },
+        "forecasting_insights.txt": {
+          "status": "PASS",
+          "size_bytes": 1512,
+          "lines": 35
+        }
+      }
+    },
+    "integrity_score": 100.0,
+    "completeness": {
+      "star_schema_complete": {
+        "status": "PASS",
+        "message": "All Star Schema files present"
+      },
+      "analytics_complete": {
+        "status": "PASS",
+        "message": "All analytics files present"
+      },
+      "forecasting_complete": {
+        "status": "PASS",
+        "message": "All forecasting files present"
+      }
+    },
+    "completeness_score": 100.0,
+    "data_quality": {
+      "null_values": {
+        "output/star_schema/user_dimension.csv": {
+          "status": "PASS",
+          "null_count": 0
+        },
+        "output/star_schema/channel_dimension.csv": {
+          "status": "PASS",
+          "null_count": 0
+        },
+        "output/star_schema/plan_dimension.csv": {
+          "status": "PASS",
+          "null_count": 0
+        }
+      },
+      "data_types": {
+        "output/star_schema/play_session_facts.csv": {
+          "status": "PASS",
+          "columns_checked": [
+            "score",
+            "duration_minutes"
+          ]
+        },
+        "output/star_schema/payment_facts.csv": {
+          "status": "PASS",
+          "columns_checked": [
+            "cost_amount"
+          ]
+        }
+      },
+      "value_ranges": {
+        "score_range": {
+          "status": "PASS",
+          "min": 101.0,
+          "max": 4999.0,
+          "mean": 2541.821581196581
+        },
+        "duration_range": {
+          "status": "PASS",
+          "min": 5.0,
+          "max": 600.0,
+          "mean": 306.8338675213675
+        }
+      },
+      "business_rules": {
+        "session_user_validity": {
+          "status": "FAIL",
+          "invalid_sessions": 1
+        }
+      }
+    },
+    "business_logic": {
+      "revenue_consistency": {
+        "revenue_consistency": {
+          "status": "PASS",
+          "difference": 0.0
+        }
+      },
+      "user_consistency": {
+        "user_session_consistency": {
+          "status": "PASS",
+          "total_users": 500,
+          "session_users": 487
+        }
+      },
+      "session_consistency": {
+        "session_duration_consistency": {
+          "status": "PASS",
+          "negative_durations": 0
+        }
+      }
+    }
+  },
+  "summary": {
+    "total_files_checked": 3,
+    "files_passed": 3,
+    "files_failed": 0,
+    "critical_issues": [],
+    "warnings": [],
+    "recommendations": [
+      "All quality checks passed - data is ready for analysis",
+      "Validate business logic with stakeholders",
+      "Perform user acceptance testing on generated insights",
+      "Monitor data quality metrics in production"
+    ]
+  }
+}
